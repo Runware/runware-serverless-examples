@@ -63,7 +63,7 @@ runware serverless deploy --container . \
   --volume /weights
 ```
 
-`HF_HOME` is set to `/weights` in the Dockerfile, which is the path the volume backs.
+`HF_HOME` is set to `/weights` in the Dockerfile, which is the path of the cache.
 Without it the weights land on the sandbox filesystem and are fetched again on every cold
 start.
 

@@ -1,7 +1,7 @@
 # Running a model with weights
 
-A text-to-image model on a GPU, with the weights on a volume so a restart does not
-fetch them again.
+A text-to-image model on a GPU, with the weights in a cache so a restart on the same
+node does not fetch them again.
 
 Z-Image Turbo is Apache 2.0 and ungated, so you deploy it with **no token**.
 
@@ -28,10 +28,12 @@ and a version you never chose lands on your next build. Pin too far back and you
 get `no kernel image is available for execution on the device` at the first
 inference, because that wheel predates your card.
 
-**Keep your weights on a volume.** A checkpoint captures the worker's filesystem,
-so anything you download outside a volume is copied into every checkpoint and
-fetched again on every cold start. Mount one with `--volume /weights` and your
-second start reads from it.
+**Keep your weights in a cache.** A checkpoint captures the worker's filesystem,
+so anything you download outside a cache is copied into every checkpoint and
+fetched again on every cold start. Declare one with `--volume /weights` and your
+next start on the same node reads from it. A cache is a node-local directory:
+it is not shared between nodes, and the platform can clear it, so `load` must
+be able to download the weights again.
 
 **Nothing in `model.py` names hardware.** You choose the GPU when you deploy, so
 the same file runs on whatever you give it.
@@ -45,8 +47,8 @@ runware serverless deploy model.py \
   --volume /weights
 ```
 
-The first deploy downloads the weights into the volume. Later starts read them
-from it.
+The first deploy downloads the weights into the cache. Later starts on the same
+node read them from it.
 
 Deploying again over a running app builds the new version first and keeps serving
 the old one until it is ready, so a deploy is not an outage.
@@ -71,11 +73,11 @@ Measured on an RTX PRO 6000, three different things:
 
 | | |
 | --- | --- |
-| First call, empty volume | **6m33s** |
-| A restart, weights already on the volume | 35 seconds |
+| First call, empty cache | **6m33s** |
+| A restart, weights already in the cache | 35 seconds |
 | A worker already serving | 9 seconds |
 
-The volume does not keep a worker warm. It makes a **restart** cheap, which is
+The cache does not keep a worker warm. It makes a **restart** cheap, which is
 the gap between the first row and the second.
 
 ## Testing the app

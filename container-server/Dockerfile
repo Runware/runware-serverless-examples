@@ -2,7 +2,7 @@
 # and attaches its own serving layer, so there is no integration line here.
 FROM vllm/vllm-openai:v0.28.0
 
-# HF_HOME points at the volume the deploy mounts. Without it the weights land on
+# HF_HOME points at the cache the deploy declares. Without it the weights land on
 # the sandbox filesystem and are fetched again on every cold start.
 #
 # PORT is the one container.yaml declares. Not 8000, which the platform binds

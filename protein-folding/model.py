@@ -21,7 +21,7 @@ load: the checkpoint drifts, the code does not, and the worker dies at startup
 with a constructor it cannot satisfy. A revision costs nothing and removes that."""
 
 CACHE = "/weights"
-"""Mount a volume here. The model is about 2.6GB, which is a download worth doing
+"""Declare a cache here. The model is about 2.6GB, which is a download worth doing
 once rather than on every cold start."""
 
 WARMUP = "MKTAYIAKQRQISFVKSHFSRQ"

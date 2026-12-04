@@ -33,12 +33,12 @@ can reach it. The platform calls port 8080, which `container.yaml` declares. 818
 clear of **the four ports the platform reserves** inside a worker: 8000, 8888, 8889 and
 9090.
 
-**The weights go on the volume.** On its first start a worker downloads the three
+**The weights go in the cache.** On its first start a worker downloads the three
 files the workflow loads from `Comfy-Org/Z-Image-Turbo`, about 21 GB at a pinned
 revision, into `/weights`. `extra_model_paths.yaml` adds that folder to the ones
-ComfyUI searches. The download skips a file the volume already holds at that
-revision, so only a worker on a node that has never run the app pays for it.
-**Volumes belong to a node**, and in three starts in a row every worker landed on a
+ComfyUI searches. The download skips a file the cache already holds at that
+revision, so usually only a worker on a node that has never run the app pays for it.
+**A cache belongs to a node**, and in three starts in a row every worker landed on a
 node that had never run the app, so each one downloaded the weights again, in 50 to
 59 seconds.
 
@@ -63,8 +63,8 @@ the value out of range. The task then fails, and its error quotes that response.
 `generate` is **the endpoint you ship**, and `workflow` is **the one you iterate
 with**. `generate` takes a prompt and fills in `workflow.json`, the graph of ComfyUI's own
 Z-Image Turbo template, so a caller never sends a graph. `workflow` takes a whole
-graph and runs it as sent. Both can use only the nodes in the image and the models on
-the volume.
+graph and runs it as sent. Both can use only the nodes in the image and the models in
+the cache.
 
 The node ids in `workflow.json` are **names where an export has numbers**. ComfyUI
 accepts names as ids, and `server.py` finds the three nodes it fills by name:
@@ -162,4 +162,4 @@ curl -X POST http://localhost:8080/generate -H 'Content-Type: application/json' 
   -d '{"prompt": "A pair of white running shoes on a concrete step in early morning light, product photo, shallow depth of field"}'
 ```
 
-The local volume keeps the weights between runs, the way `/weights` does on a worker.
+The local `weights` folder keeps the weights between runs, the way the `/weights` cache does on a worker.

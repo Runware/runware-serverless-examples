@@ -12,7 +12,7 @@ MODEL = "Qwen/Qwen3-4B-Instruct-2507"
 """Apache 2.0 and ungated, so this deploys with no token of any kind."""
 
 CACHE = "/weights"
-"""Mount a volume here, the same as any other app with weights."""
+"""Declare a cache here, the same as any other app with weights."""
 
 DEFAULT_TOKENS = 512
 DEFAULT_TEMPERATURE = 0.7

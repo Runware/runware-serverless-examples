@@ -18,7 +18,7 @@ trust_remote_code means, and that code has imports of its own: einops, kornia an
 timm are in requirements below because the matte needs them, not this file."""
 
 CACHE = "/weights"
-"""Mount a volume here. The generator alone is tens of gigabytes, so without one
+"""Declare a cache here. The generator alone is tens of gigabytes, so without one
 it is fetched again on every cold start and copied into every checkpoint."""
 
 DEFAULT_STEPS = 30

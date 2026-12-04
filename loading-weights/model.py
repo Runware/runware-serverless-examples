@@ -1,4 +1,4 @@
-"""Where the heavy parts of an app go, and why the weights belong on a volume."""
+"""Where the heavy parts of an app go, and why the weights belong in a cache."""
 
 from __future__ import annotations
 
@@ -13,8 +13,8 @@ MODEL = "Tongyi-MAI/Z-Image-Turbo"
 """Apache 2.0 and ungated, so this deploys with no token of any kind."""
 
 CACHE = "/weights"
-"""Mount a volume here. The worker's filesystem is part of what a checkpoint
-captures, so weights left outside a volume are copied into every checkpoint and
+"""Declare a cache here. The worker's filesystem is part of what a checkpoint
+captures, so weights left outside a cache are copied into every checkpoint and
 fetched again on every cold start."""
 
 DEFAULT_STEPS = 8

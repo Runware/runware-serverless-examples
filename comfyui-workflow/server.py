@@ -84,8 +84,8 @@ def comfyui(method, path, body=None):
 
 
 def download():
-    # A file the volume already holds at this revision is not fetched again, so
-    # only a worker on a node that has never run this app pays for it.
+    # A file the cache already holds at this revision is not fetched again, so
+    # usually only a worker on a node that has never run this app pays for it.
     for name in FILES:
         hf_hub_download(REPO, name, revision=REVISION, local_dir=WEIGHTS_DIR / REPO)
 
