@@ -96,7 +96,7 @@ downloads release 0.46.3 when the image builds.
 runware serverless deploy --container ./comfyui-workflow \
   --id comfyui-workflow \
   --gpu-type rtx-pro-6000 \
-  --volume /weights
+  --mount kind=cache,mountPath=/weights
 ```
 
 `--container` points at the directory, not at a file.

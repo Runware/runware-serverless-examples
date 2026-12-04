@@ -60,7 +60,7 @@ before the platform judges the process.
 runware serverless deploy --container . \
   --id container-server \
   --gpu-type rtx-pro-6000 \
-  --volume /weights
+  --mount kind=cache,mountPath=/weights
 ```
 
 `HF_HOME` is set to `/weights` in the Dockerfile, which is the path of the cache.

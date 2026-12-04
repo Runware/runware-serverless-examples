@@ -81,7 +81,7 @@ environment, so there is nothing else to install into.
 runware serverless deploy --container ./compiled-model \
   --id compiled-model \
   --gpu-type rtx-pro-6000 \
-  --volume /weights
+  --mount kind=cache,mountPath=/weights
 ```
 
 `--container` points at the directory, not at a file.

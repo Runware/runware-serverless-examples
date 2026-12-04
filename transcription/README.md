@@ -72,7 +72,7 @@ come back without a second model.
 runware serverless deploy model.py \
   --id transcription \
   --gpu-type rtx-pro-6000 \
-  --volume /weights
+  --mount kind=cache,mountPath=/weights
 ```
 
 The weights are about 2.4GB. Declare the cache: a checkpoint captures the

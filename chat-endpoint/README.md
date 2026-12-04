@@ -37,7 +37,7 @@ queue.
 runware serverless deploy model.py \
   --id chat-endpoint \
   --gpu-type rtx-pro-6000 \
-  --volume /weights
+  --mount kind=cache,mountPath=/weights
 ```
 
 ## Calling the app

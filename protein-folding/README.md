@@ -50,7 +50,7 @@ the logs are the only place the reason can appear.
 runware serverless deploy model.py \
   --id protein-folding \
   --gpu-type rtx-pro-6000 \
-  --volume /weights
+  --mount kind=cache,mountPath=/weights
 ```
 
 ## Calling the app
