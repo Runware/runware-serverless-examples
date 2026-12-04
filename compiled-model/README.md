@@ -1,7 +1,7 @@
 # Compiling a model
 
-`torch.compile` on an image classifier, with the compiler's own cache on the
-volume so only the first worker pays to compile.
+`torch.compile` on an image classifier, with the compiler's output kept in
+the app's cache, so usually only the first worker on a node pays to compile.
 
 It is a container example because the code path has no compiler, which is the
 first thing it teaches.
@@ -47,7 +47,7 @@ longer than that. This asks for 2400, the maximum, and the platform adds its own
 30 minutes on top. A worker that has not answered by then is restarted, so a long compile looks
 like a crash loop.
 
-**The cache goes on the volume, and the paths are set in the Dockerfile.**
+**The compiler's files go in the cache, and the paths are set in the Dockerfile.**
 
 ```dockerfile
 ENV TORCHINDUCTOR_CACHE_DIR=/weights/inductor \
@@ -58,9 +58,8 @@ In `ENV` rather than in code because **torch reads all of them as it loads**, an
 the first import anywhere in the process has already fixed them. Setting them
 after that silently does nothing.
 
-A volume holds anything your app **generates** once and should not generate
-again, not only weights. The volumes page names a compiled kernel cache as one
-of them.
+A cache holds anything your app **generates** once and should not generate
+again, not only weights. A compiled kernel cache is one of them.
 
 **No cudagraphs.** `mode="max-autotune-no-cudagraphs"` is deliberate. Capturing a
 CUDA graph records the addresses its tensors live at, and a worker that is
@@ -108,20 +107,20 @@ Measured on an RTX PRO 6000:
 | | |
 | --- | --- |
 | Build | 10m41s |
-| First call, empty volume: weights plus the compile | **14m24s** |
-| A restart, compile cache already on the volume | **19s** |
+| First call, empty cache: weights plus the compile | **14m24s** |
+| A restart, compile cache already on the node | **19s** |
 | A warm worker | 1.1s |
 | The forward pass itself, warm | **3.2ms** |
 
 **The first compile takes 45 times as long as a restart that reads the cache.**
-That is what makes every worker after the first one cheap.
+That is what makes every worker after the first one on a node cheap.
 
 The first forward pass after a restart took 2.59 seconds against 3.2ms warm, so
 a worker that has read the cache still needs one pass before it is quick.
 
 `max-autotune` is what makes the first start this long. `mode="default"` compiles in a fraction of the time and keeps most of the
 benefit, which is the better choice if you do not want to pay a 14 minute cold
-start even once.
+start once on every node.
 
 ## Testing the app
 

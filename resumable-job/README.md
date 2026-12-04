@@ -16,9 +16,9 @@ stores the field and does not apply it. What ends a long run is everything else:
 idle worker is scaled away. **A long job on one worker loses all of its
 work if that worker goes away.**
 
-**The checkpoint cannot live on a volume.** A volume is **node-local**, so the
+**The checkpoint cannot live in a cache.** A cache is **node-local**, so the
 worker that serves your next call may be on a different node and see an empty
-directory. A volume makes a *restart* cheap, it does not make a *resume*
+directory. A cache makes a *restart* cheap, it does not make a *resume*
 possible.
 
 So the checkpoint goes to object storage, which every worker can reach:

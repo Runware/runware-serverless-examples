@@ -1,5 +1,5 @@
 # ComfyUI reads this file from its own directory when it starts. It adds the
-# volume to the folders ComfyUI looks in for models, at the layout server.py
+# cache to the folders ComfyUI looks in for models, at the layout server.py
 # downloads the weights into.
 z_image_turbo:
   base_path: /weights/Comfy-Org/Z-Image-Turbo/split_files

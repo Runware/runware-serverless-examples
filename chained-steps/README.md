@@ -20,7 +20,7 @@ you. Hand a float32 batch to a half model and it fails at the first convolution,
 with a message about bias types that tells you nothing about where it came from. So
 read the dtype off the model you are about to call.
 
-**Two models share one worker and one volume.** The generator is tens of gigabytes
+**Two models share one worker and one cache.** The generator is tens of gigabytes
 and the matte is small, so the second one costs you almost nothing: one cold start,
 one set of weights to fetch, one GPU to keep warm. Split them across two apps and
 you pay all three twice.
@@ -51,8 +51,8 @@ runware serverless deploy model.py \
   --volume /weights
 ```
 
-The first deploy fetches both models into the volume. Later starts read them from
-it, so a cold start you measure in minutes becomes one you measure in seconds.
+The first deploy fetches both models into the cache. Later starts on the same
+node read them from it, so a cold start you measure in minutes becomes one you measure in seconds.
 
 ## Calling the app
 
@@ -74,11 +74,11 @@ Measured on an RTX PRO 6000, three different things:
 
 | | |
 | --- | --- |
-| First call, empty volume | **3m28s** |
-| A restart, weights already on the volume | 44 seconds |
+| First call, empty cache | **3m28s** |
+| A restart, weights already in the cache | 44 seconds |
 | A worker already serving | 14 seconds |
 
-The volume does not keep a worker warm. It makes a **restart** cheap, which is
+The cache does not keep a worker warm. It makes a **restart** cheap, which is
 the gap between the first row and the second.
 
 The cut-out comes back as a PNG in **RGBA**, with alpha running the full range from

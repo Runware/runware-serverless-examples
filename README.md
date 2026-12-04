@@ -24,7 +24,7 @@ is **installed by the platform**, so your app does not list it.
 | --- | --- |
 | [`echo`](echo/) | Deploy an app that loads nothing, to test the platform end to end or tell whether a failure comes from your model |
 | [`image-tools`](image-tools/) | Serve two endpoints with different request schemas from one app, each routed by its path |
-| [`loading-weights`](loading-weights/) | Run a text-to-image model on a GPU and keep its weights on a volume across restarts |
+| [`loading-weights`](loading-weights/) | Run a text-to-image model on a GPU and keep its weights in a cache across restarts on a node |
 | [`typed-endpoints`](typed-endpoints/) | Type your handler parameters with Pydantic models and see the request schema the platform builds from them |
 | [`watermark`](watermark/) | Accept an image and return one, letting the package's annotations decode the base64 before your handler runs |
 | [`multi-gpu`](multi-gpu/) | Run one worker across several GPUs, with one serving process per GPU calling your handler |
@@ -32,7 +32,7 @@ is **installed by the platform**, so your app does not list it.
 | [`chained-steps`](chained-steps/) | Generate a product shot and cut it out of its background in one call, with both models on one worker |
 | [`chat-endpoint`](chat-endpoint/) | Serve chat completions from Qwen3 4B Instruct and decide the request shape yourself |
 | [`embeddings`](embeddings/) | Embed a list of texts in one request and get back one vector per text, in the order you sent them |
-| [`compiled-model`](compiled-model/) | Compile an image classifier with torch.compile and keep the compiler's cache on a volume for later workers |
+| [`compiled-model`](compiled-model/) | Compile an image classifier with torch.compile and keep the compiler's cache on the node for later workers |
 | [`resumable-job`](resumable-job/) | Split a long job into short calls that resume from the checkpoint the previous call saved |
 | [`protein-folding`](protein-folding/) | Predict a protein's structure from its sequence with ESMFold and get it back as a PDB file |
 | [`transcription`](transcription/) | Transcribe an audio file from a URL with Parakeet TDT 0.6B v3, and get the text with a start and end for each word |

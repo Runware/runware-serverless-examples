@@ -43,7 +43,7 @@ def warm():
         # addresses back, so a captured graph replays against memory that moved.
         compiled = torch.compile(model, mode="max-autotune-no-cudagraphs", dynamic=False)
 
-        # This pass is the compile. It writes the cache the volume keeps, and it is
+        # This pass is the compile. It writes the files the app's cache keeps, and it is
         # why readiness takes minutes the first time and seconds afterwards.
         with torch.inference_mode():
             compiled(torch.zeros(1, 3, SIZE, SIZE, device="cuda"))

@@ -67,9 +67,9 @@ runware serverless deploy model.py \
   --volume /weights
 ```
 
-The model is 130MB, which is small enough that you might skip the volume. Mount it
-anyway: a checkpoint captures the worker's filesystem, so an unmounted download is
-copied into every one.
+The model is 130MB, which is small enough that you might skip the cache. Declare it
+anyway: a checkpoint captures the worker's filesystem, so a download outside the cache
+is copied into every one.
 
 ## Calling the app
 
@@ -92,11 +92,11 @@ Measured on an RTX PRO 6000:
 | | |
 | --- | --- |
 | Build | 2m57s |
-| First call, empty volume | **112s** |
-| A restart, weights already on the volume | 14s |
+| First call, empty cache | **112s** |
+| A restart, weights already in the cache | 14s |
 | A warm worker | 0.6s |
 
-The first call pays for the worker, the download and a warmup pass. A volume
+The first call pays for the worker, the download and a warmup pass. A cache
 does not keep a worker warm, it makes a **restart** cheap, which is the gap
 between the second row and the third.
 

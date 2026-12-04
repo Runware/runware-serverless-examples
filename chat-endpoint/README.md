@@ -7,7 +7,7 @@ Qwen3 4B Instruct is Apache 2.0 and ungated, so you deploy it with **no token**.
 ## What the example teaches
 
 **A language model is weights and a handler.** Nothing about it is special to the
-platform. You load it in `load`, you keep it on a volume, and you answer requests
+platform. You load it in `load`, you keep it in a cache, and you answer requests
 from it.
 
 **You decide the request shape.** `messages`, `max_tokens` and `temperature` look
@@ -59,11 +59,11 @@ Measured on an RTX PRO 6000, three different things:
 
 | | |
 | --- | --- |
-| First call, empty volume | **5m48s** |
-| A restart, weights already on the volume | 56 seconds |
+| First call, empty cache | **5m48s** |
+| A restart, weights already in the cache | 56 seconds |
 | A worker already serving | 13 seconds |
 
-The volume does not keep a worker warm. It makes a **restart** cheap, which is
+The cache does not keep a worker warm. It makes a **restart** cheap, which is
 the gap between the first row and the second.
 
 ## Testing the app

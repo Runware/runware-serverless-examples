@@ -37,7 +37,7 @@ limit, but the platform checks the types it published and not a value constraint
 the rejection happens in this app, after a worker has woken.
 
 **Load once, in `load`.** The weights are about 2.6GB and the first fold is what
-pulls them. A volume keeps them off the checkpoint and out of the next cold start,
+pulls them. A cache keeps them off the checkpoint and out of the next cold start on the node,
 and the warmup fold means no request is the one paying for either.
 
 **Print what you are doing.** `load` says what it is folding and when it is done.
@@ -82,12 +82,12 @@ Measured on an RTX PRO 6000:
 
 | | |
 | --- | --- |
-| First call, empty volume: weights plus a warmup fold | **4m36s** |
-| A restart, weights already on the volume | **3m3s** |
+| First call, empty cache: weights plus a warmup fold | **4m36s** |
+| A restart, weights already in the cache | **3m3s** |
 | A warm worker, 154 residues | 1.2s |
 | A warm worker, 22 residues | 1.3s |
 
-**A restart still takes minutes.** The volume saves the download, not the load: 2.6GB still has to
+**A restart still takes minutes.** The cache saves the download, not the load: 2.6GB still has to
 reach the GPU and the warmup fold still runs. Keep `--min-workers 1` if a cold
 caller cannot wait.
 

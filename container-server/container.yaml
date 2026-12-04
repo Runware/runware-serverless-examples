@@ -12,7 +12,7 @@ probes:
 
 timeouts:
   requestSeconds: 300
-  # The first boot pulls the weights into the volume. Later boots read them back.
+  # The first boot pulls the weights into the cache. Later boots on the node read them back.
   startupSeconds: 1200
 
 # vLLM's own route, written out, so nothing in the image translates the request.

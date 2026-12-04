@@ -10,8 +10,8 @@ MODEL = "BAAI/bge-small-en-v1.5"
 """MIT and ungated, 384 dimensions, small enough that the GPU is never the limit."""
 
 CACHE = "/weights"
-"""Mount a volume here. Small as this model is, a checkpoint captures the worker's
-filesystem, so weights left outside a volume are copied into every one."""
+"""Declare a cache here. Small as this model is, a checkpoint captures the worker's
+filesystem, so weights left outside a cache are copied into every one."""
 
 MAX_TEXTS = 256
 """The largest list this app accepts.

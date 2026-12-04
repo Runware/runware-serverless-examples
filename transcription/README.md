@@ -1,7 +1,7 @@
 # Transcribing speech
 
 An audio file in, the text out with a span per word. Parakeet TDT 0.6B v3 on a
-GPU, with the weights on a volume.
+GPU, with the weights in a cache.
 
 The model is CC-BY-4.0 and ungated, so this deploys with **no token**. The
 attribution the license asks for falls on whoever deploys it.
@@ -75,8 +75,8 @@ runware serverless deploy model.py \
   --volume /weights
 ```
 
-The weights are about 2.4GB. Mount the volume: a checkpoint captures the
-worker's filesystem, so an unmounted download is copied into every one.
+The weights are about 2.4GB. Declare the cache: a checkpoint captures the
+worker's filesystem, so a download outside the cache is copied into every one.
 
 ## Calling the app
 
@@ -103,15 +103,15 @@ Measured on an RTX PRO 6000:
 | Call | Audio | Task |
 | --- | --- | --- |
 | Build | | 2m55s |
-| First call, empty volume | 10s | **2m6s** |
-| A restart, weights on the volume | 10s | **15.3s** |
+| First call, empty cache | 10s | **2m6s** |
+| A restart, weights in the cache | 10s | **15.3s** |
 | A warm worker | 10s | 1.6s |
 | A warm worker, `timestamps` off | 10s | 1.1s |
 | 21 minutes of mp3, 5 chunks | 1278s | 24.6s |
 | 36 minutes of ogg, 8 chunks | 2207s | 40.2s |
 
-**The volume turns a two-minute first start into fifteen seconds.** That gap is the 2.4GB
-download, paid once for the volume instead of once for every worker.
+**The cache turns a two-minute first start into fifteen seconds.** That gap is the 2.4GB
+download, paid once per node instead of once for every worker.
 
 Thirty-six minutes of speech came back in forty seconds, and the fetch of a 20MB file is
 inside that figure. It is inside the warm figures too, where it is most of a request on a
