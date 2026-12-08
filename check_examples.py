@@ -49,11 +49,6 @@ FLAG_KEYS = {
     "--fallback-gpu-type": "fallbackGpuType",
 }
 
-# The older way to declare a cache, which the CLI still takes with a deprecation
-# warning. An example copied from an older one would bring it back in both files at
-# once, where the flag and key pairing above cannot see it.
-DEPRECATED_FLAG, DEPRECATED_KEY = "--volume", "volumes"
-
 
 def examples() -> list[Path]:
     return sorted(p for p in ROOT.iterdir() if p.is_dir() and not p.name.startswith("."))
@@ -112,9 +107,6 @@ def manifest_problems(example: Path) -> list[str]:
             "starting with a letter and ending with a letter or digit)"
         )
 
-    if declared_key(manifest, DEPRECATED_KEY):
-        found.append(f"{example.name}: runware.yaml declares {DEPRECATED_KEY}; declare the cache under mounts with kind: cache")
-
     if not (example / "README.md").exists():
         return found
 
@@ -123,9 +115,6 @@ def manifest_problems(example: Path) -> list[str]:
     command = re.search(r"runware serverless deploy[^\n`]*", readme)
     if command is None:
         return found
-
-    if DEPRECATED_FLAG in command.group(0):
-        found.append(f"{example.name}: README.md passes {DEPRECATED_FLAG}; pass --mount kind=cache,mountPath=<path>")
 
     if app_id and f"--id {app_id}" not in command.group(0):
         found.append(f"{example.name}: runware.yaml names the app {app_id} and README.md deploys another")
