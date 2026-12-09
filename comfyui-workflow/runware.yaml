@@ -4,5 +4,6 @@ source:
   type: container
 compute:
   gpuType: rtx-pro-6000
-volumes:
-  - /weights
+mounts:
+  - kind: cache
+    mountPath: /weights

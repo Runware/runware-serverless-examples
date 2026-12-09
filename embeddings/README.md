@@ -64,7 +64,7 @@ scales out across workers.
 runware serverless deploy model.py \
   --id embeddings \
   --gpu-type rtx-pro-6000 \
-  --volume /weights
+  --mount kind=cache,mountPath=/weights
 ```
 
 The model is 130MB, which is small enough that you might skip the cache. Declare it

@@ -30,8 +30,9 @@ inference, because that wheel predates your card.
 
 **Keep your weights in a cache.** A checkpoint captures the worker's filesystem,
 so anything you download outside a cache is copied into every checkpoint and
-fetched again on every cold start. Declare one with `--volume /weights` and your
-next start on the same node reads from it. A cache is a node-local directory:
+fetched again on every cold start. Declare one with
+`--mount kind=cache,mountPath=/weights` and your next start on the same node
+reads from it. A cache is a node-local directory:
 it is not shared between nodes, and the platform can clear it, so `load` must
 be able to download the weights again.
 
@@ -44,7 +45,7 @@ the same file runs on whatever you give it.
 runware serverless deploy model.py \
   --id loading-weights \
   --gpu-type rtx-pro-6000 \
-  --volume /weights
+  --mount kind=cache,mountPath=/weights
 ```
 
 The first deploy downloads the weights into the cache. Later starts on the same

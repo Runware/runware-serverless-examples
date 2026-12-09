@@ -48,7 +48,7 @@ are.
 runware serverless deploy model.py \
   --id chained-steps \
   --gpu-type rtx-pro-6000 \
-  --volume /weights
+  --mount kind=cache,mountPath=/weights
 ```
 
 The first deploy fetches both models into the cache. Later starts on the same

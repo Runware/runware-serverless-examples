@@ -40,7 +40,7 @@ APP_ID = re.compile(r"^[a-z][a-z0-9-]{4,28}[a-z0-9]$")
 # only presence: a flag added to one and not the other is the drift worth catching,
 # and reading the values would mean a YAML parser in a check that has no dependencies.
 FLAG_KEYS = {
-    "--volume": "volumes",
+    "--mount": "mounts",
     "--secret": "secrets",
     "--env-var": "envVars",
     "--gpus-per-worker": "gpusPerWorker",

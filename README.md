@@ -14,7 +14,9 @@ cd runware-serverless-examples/echo
 runware serverless deploy model.py --id echo-app --gpu-type rtx-pro-6000
 ```
 
-You need the [Runware CLI](https://runware.ai/docs/tools/cli) and an API key. The
+You need the [Runware CLI](https://runware.ai/docs/tools/cli) 3.8.0 or later and an API
+key: earlier versions refuse both `--mount kind=cache` and the `mounts` key in
+`runware.yaml`, which is how the examples declare their caches. The
 authoring package, [`runware-serverless`](https://pypi.org/project/runware-serverless/),
 is **installed by the platform**, so your app does not list it.
 

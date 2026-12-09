@@ -54,7 +54,7 @@ move. A vLLM image does.
 runware serverless deploy --container . \
   --id sglang-server \
   --gpu-type rtx-pro-6000 \
-  --volume /weights
+  --mount kind=cache,mountPath=/weights
 ```
 
 `HF_HOME` is set to `/weights` in the Dockerfile, which is the path of the cache.
