@@ -17,6 +17,10 @@ MATTE = "ZhengPeng7/BiRefNet"
 trust_remote_code means, and that code has imports of its own: einops, kornia and
 timm are in requirements below because the matte needs them, not this file."""
 
+MATTE_REVISION = "e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4"
+"""The commit whose code runs. A later push to the matte's repository reaches a
+deploy only when this line changes."""
+
 CACHE = "/weights"
 """Declare a cache here. The generator alone is tens of gigabytes, so without one
 it is fetched again on every cold start and copied into every checkpoint."""
@@ -62,7 +66,7 @@ class ChainedSteps:
         ).to("cuda")
 
         self.matte = AutoModelForImageSegmentation.from_pretrained(
-            MATTE, trust_remote_code=True, cache_dir=CACHE
+            MATTE, revision=MATTE_REVISION, trust_remote_code=True, cache_dir=CACHE
         ).to("cuda")
         self.matte.eval()
 

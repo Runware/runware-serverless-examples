@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import base64
 
-from model import DEFAULT_STEPS, ChainedSteps, Generated, Request, _png
+from model import DEFAULT_STEPS, MATTE_REVISION, ChainedSteps, Generated, Request, _png
 
 
 def test_the_file_imports_without_the_model_s_own_dependencies() -> None:
@@ -19,6 +19,12 @@ def test_the_file_imports_without_the_model_s_own_dependencies() -> None:
 def test_requirements_are_declared_and_pinned() -> None:
     assert all("==" in line for line in ChainedSteps.requirements)
     assert any(line.startswith("diffusers") for line in ChainedSteps.requirements)
+
+
+def test_the_matte_s_code_is_pinned_to_a_revision() -> None:
+    """trust_remote_code runs the repository's own Python, so a moving reference runs new code."""
+    assert MATTE_REVISION != "main"
+    assert len(MATTE_REVISION) == 40
 
 
 def test_steps_is_published_with_its_bounds() -> None:
